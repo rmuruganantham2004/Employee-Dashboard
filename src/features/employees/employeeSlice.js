@@ -1,5 +1,11 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
+const indianNames = [
+  "Aarav Sharma", "Priya Patel", "Arjun Kumar", "Neha Gupta", 
+  "Rahul Singh", "Anjali Desai", "Vikram Reddy", "Sneha Iyer", 
+  "Karthik Nair", "Pooja Menon"
+];
+
 // Async thunk to fetch initial employees from API
 export const fetchEmployees = createAsyncThunk(
   'employees/fetchEmployees',
@@ -9,7 +15,13 @@ export const fetchEmployees = createAsyncThunk(
       throw new Error('Failed to fetch employees');
     }
     const data = await response.json();
-    return data;
+    
+    // Map to Indian names
+    const mappedData = data.map((emp, index) => ({
+      ...emp,
+      name: indianNames[index % indianNames.length]
+    }));
+    return mappedData;
   }
 );
 
